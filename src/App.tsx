@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { ThemeProvider } from './components/ThemeProvider';
 import { DeveloperAuthProvider } from './components/Contact';
@@ -20,7 +20,9 @@ import AskDoubt from './components/AskDoubt';
 import PrivacyPolicy from './components/PrivacyPolicy';
 import TermsOfService from './components/TermsOfService';
 
-import DataUploader from './components/DataUploader';
+// import DataUploader from './components/DataUploader';
+
+const DataUploader = React.lazy(() => import('./components/DataUploader'));
 
 // Component to handle scroll to top on route change
 const ScrollToTop: React.FC = () => {
@@ -80,8 +82,9 @@ function App() {
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                 <Route path="/terms-of-service" element={<TermsOfService />} />
-               <Route path="/upload-data" element={<DataUploader />} />
-               
+                
+               {/* <Route path="/upload-data" element={<DataUploader />} /> */}
+               <Route path="/upload-data" element={<Suspense fallback={<LoadingSkeleton />}><DataUploader /></Suspense>} />
               </Routes>
             </main>
             <Footer />
