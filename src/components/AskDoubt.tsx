@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { MessageCircle, X, Send, Upload, CheckCircle, AlertCircle, Bot, ArrowLeft, Sparkles, BookOpen, Layers, Calendar } from 'lucide-react';
 // Import your real data to populate dropdowns dynamically
-import { branches, contentSubjects } from '../data/contentData';
+// import { branches, contentSubjects } from '../data/contentData';
+import { branches } from '../data/contentData';
+import { useSubjects } from '../hooks/useContent';
 
 const AskDoubt: React.FC = () => {
   // --- UI State ---
@@ -24,21 +26,30 @@ const AskDoubt: React.FC = () => {
 
   // --- Filtered Subjects Logic ---
   // Only show subjects that match the selected Branch and Semester
-  const availableSubjects = contentSubjects.filter(sub => {
-    // If branch/sem not selected, show nothing or all (your choice)
-    if (!branch || !semester) return false;
+ 
+  
+  // const availableSubjects = contentSubjects.filter(sub => {
+  //   // If branch/sem not selected, show nothing or all (your choice)
+  //   if (!branch || !semester) return false;
     
-    // Match Branch Code (e.g., 'CSE', 'ECE')
-    // Note: In contentData, branch codes might be complex like 'CSE/AI/AIDS/IT'. 
-    // We check if the selected branch code is included in the subject's branch string.
-    const branchMatch = sub.branch.includes(branch);
+  //   // Match Branch Code (e.g., 'CSE', 'ECE')
+  //   // Note: In contentData, branch codes might be complex like 'CSE/AI/AIDS/IT'. 
+  //   // We check if the selected branch code is included in the subject's branch string.
+  //   const branchMatch = sub.branch.includes(branch);
     
-    // Match Semester
-    const semMatch = sub.semester === parseInt(semester);
+  //   // Match Semester
+  //   const semMatch = sub.semester === parseInt(semester);
     
-    return branchMatch && semMatch;
-  });
+  //   return branchMatch && semMatch;
+  // });
 
+
+  const sem = branch && semester ? parseInt(semester) : null;
+  const { data: availableSubjects = [], isLoading: isSubjectsLoading } = useSubjects(
+    sem ? Math.ceil(sem / 2) : null, // year derived from semester (sem 1-2 = year 1, etc.)
+    sem,
+    branch || null
+  );
   const resetForm = () => {
     setQuestion('');
     setBranch('');
