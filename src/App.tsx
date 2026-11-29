@@ -22,7 +22,11 @@ import TermsOfService from './components/TermsOfService';
 
 import DataUploader from './components/DataUploader';
 
+const DataUploader = React.lazy(() => import('./components/DataUploader'));
 
+<Route path="/upload-data" element={
+  <Suspense fallback={<LoadingSkeleton />}><DataUploader /></Suspense>
+} />
 // Component to handle scroll to top on route change
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
